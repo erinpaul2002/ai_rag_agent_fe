@@ -193,18 +193,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          {/* Agent Features Banner */}
-          <div className="flex flex-wrap gap-2 sm:gap-3 items-center justify-center mt-2 text-xs sm:text-sm">
-            <div className="flex items-center gap-2 bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 px-3 py-1 rounded-full shadow-sm">
-              <span>Weather Plugin: Get real-time weather info</span>
-            </div>
-            <div className="flex items-center gap-2 bg-green-100 dark:bg-green-900/60 text-green-700 dark:text-green-200 px-3 py-1 rounded-full shadow-sm">
-              <span>Math Plugin: Solve math problems & equations</span>
-            </div>
-            <div className="flex items-center gap-2 bg-yellow-100 dark:bg-yellow-900/60 text-yellow-700 dark:text-yellow-200 px-3 py-1 rounded-full shadow-sm">
-              <span>Document RAG: Ask questions about your uploaded files</span>
-            </div>
-          </div>
+          {/* Agent Features Banner moved below */}
         </header>
       </div>
       {/* File upload/manage modal */}
@@ -270,7 +259,7 @@ export default function Home() {
           </div>
         </div>
       )}
-      {/* ...existing chat UI... */}
+
       {/* Chat Screen */}
       <main className="flex-1 flex flex-col items-center justify-center px-1 sm:px-0">
         <div className="w-full max-w-full sm:max-w-2xl flex flex-col flex-1 mt-4 sm:mt-8 mb-2 sm:mb-4 rounded-xl shadow-lg bg-white/80 dark:bg-[#23272f]/80 border border-gray-200 dark:border-gray-700 overflow-hidden" style={{ height: 'calc(100vh - 180px)' }}>
@@ -280,7 +269,19 @@ export default function Home() {
             style={{ paddingTop: '8px', paddingBottom: '80px', height: '100%', minHeight: 0 }}
           >
             {messages.length === 0 && (
-              <div className="text-center text-gray-400 mt-8 sm:mt-16">Start the conversation…</div>
+              <div className="flex flex-col items-center justify-center mt-8 sm:mt-16">
+                <div className="flex flex-wrap gap-2 sm:gap-3 items-center justify-center text-xs sm:text-sm">
+                  <div className="flex items-center gap-2 bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-200 px-3 py-1 rounded-full shadow-sm">
+                    <span>Weather Plugin: Get real-time weather info</span>
+                  </div>
+                  <div className="flex items-center gap-2 bg-green-100 dark:bg-green-900/60 text-green-700 dark:text-green-200 px-3 py-1 rounded-full shadow-sm">
+                    <span>Math Plugin: Solve math problems & equations</span>
+                  </div>
+                  <div className="flex items-center gap-2 bg-yellow-100 dark:bg-yellow-900/60 text-yellow-700 dark:text-yellow-200 px-3 py-1 rounded-full shadow-sm">
+                    <span>Document RAG: Ask questions about your uploaded files</span>
+                  </div>
+                </div>
+              </div>
             )}
             {messages.map((msg, i) => (
               <div key={i} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
